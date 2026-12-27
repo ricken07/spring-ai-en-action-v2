@@ -15,16 +15,17 @@ public final class EligibilityService {
   }
 
   public EligibilityDecision evaluate(Order order) {
-    var policy =
-        policies.findApplicable(order.productType(), java.time.LocalDate.now(clock)).orElse(null);
+    var today = java.time.LocalDate.now(clock);
+    var policy = policies.findApplicable(order.productType(), today).orElse(null);
     if (policy == null)
       return new EligibilityDecision(
           false, true, java.util.List.of("NO_APPLICABLE_POLICY"), "NONE");
     var reasons = new ArrayList<String>();
     boolean verification = false;
     if (order.status() != OrderStatus.DELIVERED) reasons.add("ORDER_NOT_DELIVERED");
-    long days = ChronoUnit.DAYS.between(order.purchaseDate(), java.time.LocalDate.now(clock));
-    if (days < 0 || days > policy.standardWindowDays()) reasons.add("OUTSIDE_STANDARD_WINDOW");
+    long days = ChronoUnit.DAYS.between(order.purchaseDate(), today);
+    if (order.purchaseDate().isAfter(today)) reasons.add("PURCHASE_DATE_IN_FUTURE");
+    else if (days > policy.standardWindowDays()) reasons.add("OUTSIDE_STANDARD_WINDOW");
     if (policy.proofRequired() && !order.proofAvailable()) {
       reasons.add("PROOF_REQUIRED");
       verification = true;

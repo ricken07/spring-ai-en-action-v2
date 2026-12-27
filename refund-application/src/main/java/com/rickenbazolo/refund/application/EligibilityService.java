@@ -23,6 +23,7 @@ public final class EligibilityService {
     var reasons = new ArrayList<String>();
     boolean verification = false;
     if (order.status() != OrderStatus.DELIVERED) reasons.add("ORDER_NOT_DELIVERED");
+    if (order.totalAmount().signum() == 0) reasons.add("NOTHING_TO_REFUND");
     long days = ChronoUnit.DAYS.between(order.purchaseDate(), today);
     if (order.purchaseDate().isAfter(today)) reasons.add("PURCHASE_DATE_IN_FUTURE");
     else if (days > policy.standardWindowDays()) reasons.add("OUTSIDE_STANDARD_WINDOW");

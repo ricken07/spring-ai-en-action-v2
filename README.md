@@ -7,7 +7,7 @@
 - Spring Boot 4.0.8 (POM fixé, build Maven non vérifié localement)
 - Spring AI 2.0.1 (BOM réservé au parent ; **aucun module AI activé en P0-A**)
 
-## Vérifier le coeur sans Maven
+## Compiler le coeur sans Maven
 ```bash
 bash scripts/check-core.sh
 ```
@@ -40,5 +40,5 @@ L'en-tête `X-Demo-Actor` est une **simulation d'identité**, pas une authentifi
 ## Limites P0-A
 - Stockage mémoire (fixtures), PostgreSQL reporté à l'adaptateur suivant.
 - Pas d'interface UI, pas de ChatClient, pas de Tool, pas de MCP.
-- Tests du cœur exécutables au JDK seul, pas encore des tests JUnit Maven ni MockMvc.
+- Tests du cœur en JUnit 5, exécutés par `mvn verify` ; pas encore de MockMvc.
 - Avant toute mise en scène, compiler l'ensemble et vérifier les HTTP dans l'environnement cible.

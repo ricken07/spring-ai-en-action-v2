@@ -12,8 +12,16 @@ public record RefundPolicy(
     boolean proofRequired,
     String sourceReference) {
   public RefundPolicy {
+    requireText(policyId, "policyId");
     Objects.requireNonNull(version);
     Objects.requireNonNull(effectiveFrom);
+    requireText(productType, "productType");
     if (standardWindowDays < 0) throw new IllegalArgumentException("Negative window");
+    requireText(sourceReference, "sourceReference");
+  }
+
+  private static void requireText(String value, String name) {
+    Objects.requireNonNull(value, name);
+    if (value.isBlank()) throw new IllegalArgumentException("Blank " + name);
   }
 }

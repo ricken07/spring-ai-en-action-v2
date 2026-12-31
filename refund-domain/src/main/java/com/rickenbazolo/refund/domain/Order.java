@@ -12,12 +12,17 @@ public record Order(
     OrderStatus status,
     BigDecimal totalAmount,
     boolean proofAvailable) {
+  public static final int MAX_ORDER_ID_LENGTH = 64;
+
   public Order {
     Objects.requireNonNull(orderId);
     Objects.requireNonNull(customerId);
     Objects.requireNonNull(productType);
     if (orderId.isBlank() || customerId.isBlank() || productType.isBlank()) {
       throw new IllegalArgumentException("Blank identifier");
+    }
+    if (orderId.length() > MAX_ORDER_ID_LENGTH) {
+      throw new IllegalArgumentException("Order id too long");
     }
     Objects.requireNonNull(purchaseDate);
     Objects.requireNonNull(status);

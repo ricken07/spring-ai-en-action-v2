@@ -29,6 +29,20 @@ class RefundPolicyInvariantTest {
   }
 
   @Test
+  void shouldRejectTooLongPolicyId() {
+    String policyId = "a".repeat(65);
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> new RefundPolicy(policyId, "v1", DATE, "BOOK", 30, true, "src"));
+  }
+
+  @Test
+  void shouldAcceptPolicyIdOfMaximumLength() {
+    String policyId = "a".repeat(64);
+    assertDoesNotThrow(() -> new RefundPolicy(policyId, "v1", DATE, "BOOK", 30, true, "src"));
+  }
+
+  @Test
   void shouldRejectNullProductType() {
     assertThrows(
         NullPointerException.class, () -> new RefundPolicy("P1", "v1", DATE, null, 30, true, "src"));

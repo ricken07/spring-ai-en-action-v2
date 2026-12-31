@@ -11,8 +11,14 @@ public record RefundPolicy(
     int standardWindowDays,
     boolean proofRequired,
     String sourceReference) {
+  private static final int MAX_POLICY_ID_LENGTH = 64;
+
   public RefundPolicy {
     requireText(policyId, "policyId");
+    if (policyId.length() > MAX_POLICY_ID_LENGTH) {
+      throw new IllegalArgumentException(
+          "policyId longer than " + MAX_POLICY_ID_LENGTH + " characters");
+    }
     Objects.requireNonNull(version);
     Objects.requireNonNull(effectiveFrom);
     requireText(productType, "productType");
